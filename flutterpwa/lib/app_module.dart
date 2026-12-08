@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart'
     hide ReadContext, WatchContext, SelectContext;
 import 'package:flutterpwa/features/home/home_cubit.dart';
 import 'package:flutterpwa/features/home/home_screen.dart';
+import 'package:flutterpwa/features/products/products_cubit.dart';
+import 'package:flutterpwa/features/products/products_screen.dart';
 import 'package:flutterpwa/features/web_view_screen/web_view_cubit.dart';
 import 'package:flutterpwa/features/web_view_screen/web_view_screen.dart';
 import 'package:flutterpwa/features/not_found_screen.dart';
@@ -13,12 +15,24 @@ import 'package:logger/logger.dart';
 class Routes {
   static final String home = "/";
   static final String webView = "/webView";
+  static final String products = "/products";
 }
 
 Module appModule({required HubspotServices hubspotServices}) {
   return createModule(
     register: (c) {
       c.addInstance<HubspotServices>(hubspotServices);
+
+      c.route(
+        "${Routes.products}/:id",
+        child: (context, state) => BlocProvider(
+          create: (_) => ProductsCubit(
+            hubspotServices: hubspotServices,
+            productId: state["id"],
+          )..fetchInit(),
+          child: const ProductsScreen(),
+        ),
+      );
 
       c.route(
         Routes.webView,
@@ -34,7 +48,8 @@ Module appModule({required HubspotServices hubspotServices}) {
         "/",
         transition: TransitionType.none,
         child: (context, state) => BlocProvider(
-          create: (_) => HomeCubit(hubspotServices: hubspotServices)..fetchInit(),
+          create: (_) =>
+              HomeCubit(hubspotServices: hubspotServices)..fetchInit(),
           child: const HomeScreen(),
         ),
       );

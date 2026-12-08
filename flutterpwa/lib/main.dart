@@ -15,7 +15,8 @@ void main() {
   runApp(
     ModularApp(
       navigatorKey: navigator,
-      initialRoute: Routes.webView,
+      // initialRoute: Routes.webView,
+      initialRoute: "${Routes.products}/something",
       module: appModule(hubspotServices: hubspotServices),
       child: const AppRoot(),
     ),
