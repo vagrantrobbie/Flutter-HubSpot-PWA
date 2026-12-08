@@ -11,6 +11,7 @@ class AppRoot extends StatelessWidget {
     return MaterialApp.router(
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       title: "",
+      themeMode: ThemeMode.light,
       theme: baseLight.copyWith(
         textTheme: baseLight.textTheme.copyWith(
           //   bodySmall: baseLight.textTheme.bodySmall?.copyWith(

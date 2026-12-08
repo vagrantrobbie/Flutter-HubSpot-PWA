@@ -7,7 +7,7 @@ import 'package:flutterpwa/shared/models/product_model.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProductsScreen extends StatelessWidget {
-  const new({super.key});
+  const ProductsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

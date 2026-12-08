@@ -17,39 +17,60 @@
   }
 </style>
 
-<h1>My Products</h1>
+
 <p id="frameCheck">Initial copy</p>
-<ul>
-  {% for product in products %}
-  <li><button class="myProduct" data-product-id="{{product.hs_object_id}}">{{ product.name }} — ${{ product.price }} (id = {{product.hs_object_id}})</button></li>
-  {% endfor %}
-</ul>
+<p id="redirecting">Initial copy</p>
+
+<p>Contact {{contact}}</p>-->
+<p>Name: {{contact.name}}</p>
+<p>Email: {{ contact.email }}</p>
+<p>Company: {{ contact.company }}</p>
+
+<!--<h1>My Products</h1>-->
+<!--<h2>Contact {{contact}}</h2>-->
+<!--<p>Name: {{contact.name}}</p>-->
+<!--<p>Email: {{ contact.email }}</p>-->
+<!--<p>Company: {{ contact.company }}</p>-->
+<!--<ul>-->
+<!--  {% for product in products %}-->
+<!--  <li><button class="myProduct" data-product-id="{{product.hs_object_id}}">{{ product.name }} — ${{ product.price }} (id = {{product.hs_object_id}})</button></li>-->
+<!--  {% endfor %}-->
+<!--</ul>-->
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const frameCheckEl = document.getElementById("frameCheck");
     frameCheckEl.innerText = window.FlutterPWAProductClicked ? "Within Webview":"Standard web browser";
 
-    if (window.FlutterPWAProductClicked) {
-      const headerEls = document.querySelectorAll(".header__container.content-wrapper");
-      headerEls.forEach((thisEl)=>{
-        thisEl.classList.add("withinWebView");
-      });
-    }
+    const frameCheckEl2 = document.getElementById("redirecting");
+    frameCheckEl2.innerText = "Should redirect soon";
 
-    const btns = document.querySelectorAll('.myProduct');
-    btns.forEach((thisButton)=>{
-      thisButton.addEventListener('click', async () => {
-        const productId = thisButton.dataset.productId;
-        console.log(productId);
-        if (window.FlutterPWAProductClicked) {
-          const result = await window.FlutterPWAProductClicked.postMessage(JSON.stringify(
-                  { buttonId: 'myBtn', source: 'web', "id":productId }
-          ));
-          console.log('Response from Flutter:', result);
-        }
-      });
-    });
+    setTimeout(()=>{
+      location.href = "flutterpwa://login";
+    }, 2000);
+
+
+    //
+    // if (window.FlutterPWAProductClicked) {
+    //   const headerEls = document.querySelectorAll(".header__container.content-wrapper");
+    //   headerEls.forEach((thisEl)=>{
+    //     thisEl.classList.add("withinWebView");
+    //   });
+    // }
+    //
+    // const btns = document.querySelectorAll('.myProduct');
+    // btns.forEach((thisButton)=>{
+    //   thisButton.addEventListener('click', async () => {
+    //     const productId = thisButton.dataset.productId;
+    //     console.log(productId);
+    //     if (window.FlutterPWAProductClicked) {
+    //       const result = await window.FlutterPWAProductClicked.postMessage(JSON.stringify(
+    //               { buttonId: 'myBtn', source: 'web', "id":productId }
+    //       ));
+    //       console.log('Response from Flutter:', result);
+    //     }
+    //   });
+    // });
   });
 
 

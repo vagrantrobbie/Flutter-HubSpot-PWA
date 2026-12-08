@@ -4,7 +4,7 @@ import 'package:flutterpwa/app_module.dart';
 import 'package:material_ui/material_ui.dart';
 
 class NotFoundScreen extends StatelessWidget {
-  const new({super.key});
+  const NotFoundScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
