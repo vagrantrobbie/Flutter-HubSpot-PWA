@@ -1,0 +1,18 @@
+# label: "Products query"
+# description: "Fetch CRM products"
+
+query ProductsQuery {
+    CRM {
+        product_collection {
+            items {
+                hs_object_id
+                description
+                createdate
+                hs_sku
+                name
+                price
+                quantity
+            }
+        }
+    }
+}

@@ -1,6 +1,9 @@
 import 'package:flutterpwa/app_module.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_modular/flutter_modular.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'dart:convert';
+
 import 'package:webview_flutter/webview_flutter.dart';
 
 class WebViewScreen extends StatefulWidget {
@@ -13,12 +16,34 @@ class WebViewScreen extends StatefulWidget {
 class _WebViewScreenState extends State<WebViewScreen> {
   late final WebViewController _controller;
 
+  void _onTapProduct(BuildContext context, JavaScriptMessage message) {
+    logger.d("On Button Pressed");
+    logger.d(message);
+    logger.d(jsonDecode(message.message));
+    try {
+      final productId = jsonDecode(message.message)["id"];
+      logger.d("productId  = $productId");
+      context.pushNamed("${Routes.products}/$productId");
+    } catch (error, stackTrace) {
+      logger.e(
+        "Could not parse the productId",
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
   @override
   void initState() {
     super.initState();
 
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..addJavaScriptChannel(
+        "FlutterPWAProductClicked",
+        onMessageReceived: (JavaScriptMessage message) =>
+            _onTapProduct(context, message),
+      )
       ..setNavigationDelegate(
         NavigationDelegate(
           onProgress: (int progress) {
