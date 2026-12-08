@@ -11,6 +11,12 @@
 
 {% set products = data_query.data.CRM.product_collection.items || [] %}
 
+<style>
+  .withinWebView {
+    display: none;
+  }
+</style>
+
 <h1>My Products</h1>
 <p id="frameCheck">Initial copy</p>
 <ul>
@@ -23,6 +29,13 @@
   document.addEventListener("DOMContentLoaded", () => {
     const frameCheckEl = document.getElementById("frameCheck");
     frameCheckEl.innerText = window.FlutterPWAProductClicked ? "Within Webview":"Standard web browser";
+
+    if (window.FlutterPWAProductClicked) {
+      const headerEls = document.querySelectorAll(".header__container.content-wrapper");
+      headerEls.forEach((thisEl)=>{
+        thisEl.classList.add("withinWebView");
+      });
+    }
 
     const btns = document.querySelectorAll('.myProduct');
     btns.forEach((thisButton)=>{

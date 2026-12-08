@@ -1,0 +1,14 @@
+{
+  "uid": "flutter_hubspot_pwa_functions_get_product_function",
+  "type": "app-function",
+  "config": {
+    "entrypoint": "/app/functions/GetProductFunction.js",
+    "endpoint": {
+      "path": "/api/product",
+      "methods": [
+        "GET"
+      ]
+    },
+    "secretKeys": []
+  }
+}
