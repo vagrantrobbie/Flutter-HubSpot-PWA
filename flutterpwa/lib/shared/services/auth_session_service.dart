@@ -50,7 +50,7 @@ class AuthSessionService implements Disposable {
         url: authUrl,
         callbackUrlScheme: callbackScheme,
         options: const FlutterWebAuth2Options(
-          preferEphemeral: true,
+          preferEphemeral: false,
         ),
       );
       logger.d("SSO callback received: $resultUrl");
