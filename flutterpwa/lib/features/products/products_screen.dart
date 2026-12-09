@@ -22,11 +22,19 @@ class ProductsScreen extends StatelessWidget {
         bool hasImage = hsImage != null && hsImage.isNotEmpty;
 
         return Scaffold(
-          appBar: AppBar(title: Text("Hello ${state.productId}")),
+          appBar: AppBar(title: Text("Native View")),
           body: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+                child: Row(
+                  children: [
+                    Text("Product id = ${state.productId}")
+                  ],
+                ),
+              ),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 24, vertical: 24),
                 child: AspectRatio(

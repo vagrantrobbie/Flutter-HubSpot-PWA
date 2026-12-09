@@ -1,0 +1,28 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  screenshotPath: ../images/template-previews/home.png
+  label: Mobile Auth Callback
+-->
+{% extends "./layouts/base.html" %}
+
+{% block header %}
+{% endblock header %}
+
+{% block body %}
+{% set hsmem_cookie = request.cookies["__hsmem"] or request.cookies.__hsmem %}
+<main class="body-container-wrapper" style="text-align: center;">
+    {% if hsmem_cookie %}
+    <p>Authentication complete. Returning to the app...</p>
+    <script>
+        window.location.replace("flutterpwa://login?hsmem={{ hsmem_cookie | urlencode }}");
+    </script>
+    {% else %}
+    <p>No active HubSpot membership session detected. Ensure this page requires SSO.</p>
+    {% endif %}
+</main>
+
+{% endblock body %}
+
+{% block footer %}
+{% endblock footer %}

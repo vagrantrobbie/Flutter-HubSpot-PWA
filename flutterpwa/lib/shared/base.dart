@@ -19,7 +19,18 @@ abstract class BaseState extends Equatable {
   });
 
   @override
-  List<Object?> get props => [status, isLoggedIn, isGuestAccount];
+  List<Object?> get props => [
+    status,
+    isLoggedIn,
+    isGuestAccount,
+    errorMessage,
+  ];
 }
 
-enum FetchStatus { initial, success, failure, loading, submitting }
+enum FetchStatus {
+  initial,
+  success,
+  failure,
+  loading,
+  submitting,
+}

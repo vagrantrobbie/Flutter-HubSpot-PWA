@@ -8,6 +8,7 @@ import 'package:flutterpwa/features/products/products_screen.dart';
 import 'package:flutterpwa/features/web_view_screen/web_view_cubit.dart';
 import 'package:flutterpwa/features/web_view_screen/web_view_screen.dart';
 import 'package:flutterpwa/features/not_found_screen.dart';
+import 'package:flutterpwa/shared/services/auth_session_service.dart';
 import 'package:flutterpwa/shared/services/hubspot_services.dart';
 
 import 'package:logger/logger.dart';
@@ -18,10 +19,14 @@ class Routes {
   static final String products = "/products";
 }
 
-Module appModule({required HubspotServices hubspotServices}) {
+Module appModule({
+  required HubspotServices hubspotServices,
+  required AuthSessionService authSessionService,
+}) {
   return createModule(
     register: (c) {
       c.addInstance<HubspotServices>(hubspotServices);
+      c.addInstance<AuthSessionService>(authSessionService);
 
       c.route(
         "${Routes.products}/:id",
@@ -39,6 +44,7 @@ Module appModule({required HubspotServices hubspotServices}) {
         child: (context, state) => BlocProvider(
           create: (_) => WebViewCubit(
             hubspotServices: hubspotServices,
+            authSessionService: authSessionService,
           )..fetchInit(),
           child: const WebViewScreen(),
         ),
@@ -48,13 +54,15 @@ Module appModule({required HubspotServices hubspotServices}) {
         "/",
         transition: TransitionType.none,
         child: (context, state) => BlocProvider(
-          create: (_) =>
-              HomeCubit(hubspotServices: hubspotServices)..fetchInit(),
+          create: (_) => HomeCubit(
+            hubspotServices: hubspotServices,
+            authSessionService: authSessionService,
+          )..fetchInit(),
           child: const HomeScreen(),
         ),
       );
 
-      c.route('/*', child: (context, state) => const NotFoundScreen());
+      c.route("/*", child: (context, state) => const NotFoundScreen());
     },
   );
 }
