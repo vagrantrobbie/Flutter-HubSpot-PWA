@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "nz.vagrant.flutterpwa.flutterpwa"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
