@@ -1,9 +1,13 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:flutterpwa/app_module.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+// ignore: implementation_imports
+import 'package:webview_flutter_android/src/android_webkit.g.dart'
+    as android_webkit;
 
 /// Manages HubSpot membership SSO authentication and synchronises the
 /// `__hsmem` session cookie between secure storage and the WebView cookie jar.
@@ -24,6 +28,9 @@ class AuthSessionService implements Disposable {
     WebViewCookieManager? cookieManager,
   }) : _secureStorage = secureStorage ?? const FlutterSecureStorage(),
        _cookieManager = cookieManager ?? WebViewCookieManager();
+
+  bool get _isAndroid =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
   /// Builds the HubSpot membership login URI that redirects to the private
   /// mobile callback page once Okta SSO completes.
@@ -128,6 +135,37 @@ class AuthSessionService implements Disposable {
     if (resolvedCookie == null || resolvedCookie.isEmpty) {
       logger.d("No stored HubSpot __hsmem session cookie to inject.");
       return false;
+    }
+
+    if (_isAndroid) {
+      // AndroidWebViewCookieManager.setCookie passes cookie.domain without an
+      // https:// scheme and percent-encodes cookie.value via Uri.encodeComponent.
+      // Calling webview_flutter_android's underlying Pigeon CookieManager lets
+      // us pass the full https:// URL and raw Set-Cookie attributes directly.
+      final android_webkit.CookieManager androidCookies =
+          android_webkit.CookieManager.instance;
+      const String clearDomainCookieHeader =
+          "$hsmemCookieName=; Domain=$hubspotDomain; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax";
+      final String sessionCookieHeader =
+          "$hsmemCookieName=$resolvedCookie; Path=/; Max-Age=604800; Secure; HttpOnly; SameSite=Lax";
+
+      await androidCookies.setCookie(hubspotBaseUrl, clearDomainCookieHeader);
+      await androidCookies.setCookie(hubspotBaseUrl, sessionCookieHeader);
+
+      final String? storedCookies = await androidCookies.getCookies(
+        hubspotBaseUrl,
+      );
+      final bool isVerified =
+          storedCookies
+              ?.split(";")
+              .any(
+                (String entry) => entry.trim().startsWith("$hsmemCookieName="),
+              ) ??
+          false;
+      logger.d(
+        "Injected __hsmem cookie via webview_flutter_android (verified=$isVerified).",
+      );
+      return isVerified;
     }
 
     await _cookieManager.setCookie(
