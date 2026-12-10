@@ -12,7 +12,6 @@ class ProductUpdateRequest extends Equatable {
   final String? name;
   final String? description;
   final String? price;
-  final String? quantity;
 
   const ProductUpdateRequest({
     required this.productId,
@@ -21,7 +20,6 @@ class ProductUpdateRequest extends Equatable {
     this.name,
     this.description,
     this.price,
-    this.quantity,
   });
 
   factory ProductUpdateRequest.create({
@@ -29,7 +27,6 @@ class ProductUpdateRequest extends Equatable {
     String? name,
     String? description,
     String? price,
-    String? quantity,
   }) {
     return ProductUpdateRequest(
       productId: productId,
@@ -38,7 +35,6 @@ class ProductUpdateRequest extends Equatable {
       name: name,
       description: description,
       price: price,
-      quantity: quantity,
     );
   }
 
@@ -70,7 +66,6 @@ class ProductUpdateRequest extends Equatable {
       if (name != null) "name": name,
       if (description != null) "description": description,
       if (price != null) "price": price,
-      if (quantity != null) "quantity": quantity,
     };
 
     return <String, dynamic>{
@@ -92,7 +87,6 @@ class ProductUpdateRequest extends Equatable {
       name: properties["name"]?.toString(),
       description: properties["description"]?.toString(),
       price: properties["price"]?.toString(),
-      quantity: properties["quantity"]?.toString(),
     );
   }
 
@@ -104,6 +98,5 @@ class ProductUpdateRequest extends Equatable {
     name,
     description,
     price,
-    quantity,
   ];
 }

@@ -17,7 +17,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
   final TextEditingController _priceController = TextEditingController();
-  final TextEditingController _quantityController = TextEditingController();
 
   ProductModel? _lastHydratedProduct;
 
@@ -26,7 +25,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
     _nameController.dispose();
     _descriptionController.dispose();
     _priceController.dispose();
-    _quantityController.dispose();
     super.dispose();
   }
 
@@ -40,7 +38,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
     _nameController.text = product.name ?? "";
     _descriptionController.text = product.description ?? "";
     _priceController.text = product.price ?? "";
-    _quantityController.text = product.quantity ?? "";
   }
 
   Future<void> _onSubmit(BuildContext context) async {
@@ -55,7 +52,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
       name: _nameController.text,
       description: _descriptionController.text,
       price: _priceController.text,
-      quantity: _quantityController.text,
     );
   }
 
@@ -184,26 +180,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                   }
                                   if (double.tryParse(value.trim()) == null) {
                                     return "Enter a valid number.";
-                                  }
-                                  return null;
-                                },
-                              ),
-                            ),
-                            Expanded(
-                              child: TextFormField(
-                                controller: _quantityController,
-                                enabled: !isSubmitting,
-                                keyboardType: TextInputType.number,
-                                decoration: const InputDecoration(
-                                  labelText: "Quantity",
-                                  border: OutlineInputBorder(),
-                                ),
-                                validator: (String? value) {
-                                  if (value == null || value.trim().isEmpty) {
-                                    return null;
-                                  }
-                                  if (int.tryParse(value.trim()) == null) {
-                                    return "Enter a whole number.";
                                   }
                                   return null;
                                 },

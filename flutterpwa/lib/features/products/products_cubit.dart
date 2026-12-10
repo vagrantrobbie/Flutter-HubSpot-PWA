@@ -139,7 +139,6 @@ class ProductsCubit extends BaseCubit<ProductsState> {
     required String name,
     required String description,
     required String price,
-    required String quantity,
   }) async {
     final String? targetProductId =
         state.productId ?? state.productModel?.hsObjectId?.toString();
@@ -171,7 +170,6 @@ class ProductsCubit extends BaseCubit<ProductsState> {
       name: name.trim(),
       description: description.trim(),
       price: price.trim(),
-      quantity: quantity.trim(),
     );
 
     try {

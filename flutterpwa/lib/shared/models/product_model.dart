@@ -14,7 +14,6 @@ class ProductModel extends Equatable {
   final String? hsSku;
   final String? name;
   final String? price;
-  final String? quantity;
   @JsonKey(name: 'hs_images')
   final String? hsImages;
 
@@ -25,7 +24,6 @@ class ProductModel extends Equatable {
     this.hsSku,
     this.name,
     this.price,
-    this.quantity,
     this.hsImages,
   });
 
@@ -42,7 +40,6 @@ class ProductModel extends Equatable {
     hsSku,
     name,
     price,
-    quantity,
     hsImages,
   ];
 

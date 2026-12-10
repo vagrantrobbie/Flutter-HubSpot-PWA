@@ -19,7 +19,6 @@ ProductModel _$ProductModelFromJson(
       hsSku: $checkedConvert('hs_sku', (v) => v as String?),
       name: $checkedConvert('name', (v) => v as String?),
       price: $checkedConvert('price', (v) => v as String?),
-      quantity: $checkedConvert('quantity', (v) => v as String?),
       hsImages: $checkedConvert('hs_images', (v) => v as String?),
     );
     return val;
@@ -40,6 +39,5 @@ Map<String, dynamic> _$ProductModelToJson(ProductModel instance) =>
       'hs_sku': instance.hsSku,
       'name': instance.name,
       'price': instance.price,
-      'quantity': instance.quantity,
       'hs_images': instance.hsImages,
     };

@@ -43,13 +43,13 @@ class HubspotServices implements Disposable {
     }
   }
 
-  /// Submits an authenticated product update to `PATCH /product`.
+  /// Submits an authenticated product update to `POST /product`.
   ///
-  /// The HubSpot serverless function verifies the caller's bearer JWT and
-  /// confirms the contact is active before applying changes.
+  /// Uses `POST` rather than `PATCH` because HubSpot's Cloudflare edge blocks
+  /// `PATCH` requests on custom CMS domains with `403 Request Forbidden`.
   Future<ProductModel> updateProduct(ProductUpdateRequest request) async {
     try {
-      final Response<dynamic> response = await _dio.patch<dynamic>(
+      final Response<dynamic> response = await _dio.post<dynamic>(
         "/product",
         data: request.toJson(),
         options: Options(
