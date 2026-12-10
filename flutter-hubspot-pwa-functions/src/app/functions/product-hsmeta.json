@@ -7,7 +7,6 @@
       "path": "/api/product",
       "methods": [
         "GET",
-        "PATCH",
         "POST"
       ]
     },

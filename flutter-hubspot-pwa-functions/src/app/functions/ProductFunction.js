@@ -5,7 +5,7 @@ const JWT_AUDIENCE = "flutterpwa";
 const SAML_VERIFY_URL = "https://hubspot.vagrant.nz/mobile-auth";
 const JWT_COOKIE_NAME = "flutterpwa_jwt";
 const HSMEM_COOKIE_NAME = "__hsmem";
-const ALLOWED_PRODUCT_PROPERTIES = ["name", "description", "price", "quantity"];
+const ALLOWED_PRODUCT_PROPERTIES = ["name", "description", "price"];
 
 exports.main = async (context) => {
   const privateAppToken = process.env.PRIVATE_APP_ACCESS_TOKEN;
@@ -33,7 +33,7 @@ exports.main = async (context) => {
     return getProduct(context, { privateAppToken });
   }
 
-  if (method === "PATCH" || method === "POST") {
+  if (method === "POST") {
     return updateProduct(context, { privateAppToken, auth });
   }
 
@@ -183,16 +183,6 @@ async function updateProduct(context, { privateAppToken, auth }) {
           body: { error: "Price must be a valid number." },
         };
       }
-      if (
-        field === "quantity" &&
-        trimmed.length > 0 &&
-        !/^-?\d+$/.test(trimmed)
-      ) {
-        return {
-          statusCode: 400,
-          body: { error: "Quantity must be a whole integer." },
-        };
-      }
 
       sanitizedProperties[field] = trimmed;
     }
@@ -208,7 +198,7 @@ async function updateProduct(context, { privateAppToken, auth }) {
   try {
     const updateUrl = `https://api.hubapi.com/crm/v3/objects/products/${encodeURIComponent(
       productId
-    )}?properties=name,description,price,quantity,hs_sku,hs_images,createdate`;
+    )}?properties=name,description,price,hs_sku,hs_images,createdate`;
 
     const response = await fetch(updateUrl, {
       method: "PATCH",
@@ -248,7 +238,6 @@ async function updateProduct(context, { privateAppToken, auth }) {
             name: props.name ?? null,
             description: props.description ?? null,
             price: props.price ?? null,
-            quantity: props.quantity ?? null,
             hs_sku: props.hs_sku ?? null,
             hs_images: props.hs_images ?? null,
             createdate: Number.isNaN(createdEpoch) ? null : createdEpoch,
@@ -524,7 +513,6 @@ const GET_PRODUCT_GRAPHQL_QUERY = `
         hs_sku
         name
         price
-        quantity
         hs_images
       }
     }
