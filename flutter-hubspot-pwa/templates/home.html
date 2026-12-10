@@ -14,11 +14,19 @@
 
 {% set products = data_query.data.CRM.product_collection.items || [] %}
 
-<p id="frameCheck">Initial copy</p>
-<p><small>Contact: {{contact}}</small><br/>
-<small>Name: {{contact.name}}</small><br/>
-<small>Email: {{ contact.email }}</small><br/>
-<small>Company: {{ contact.company }}</small></p>
+{% if request_contact.is_logged_in %}
+<a href="/_hcms/mem/logout" class="logout-button">Log out</a>
+{% else %}
+<a href="/_hcms/mem/login" class="login-button">Log in</a>
+{% endif %}
+
+<div style="font-size: 8px;">
+  <p id="frameCheck">Initial copy</p>
+  <p><small>Contact: {{contact}}</small><br/>
+  <small>Name: {{contact.name}}</small><br/>
+  <small>Email: {{ contact.email }}</small><br/>
+  <small>Company: {{ contact.company }}</small></p>
+</div>
 
 <h1>My Products</h1>
 <ul style="list-style: none;">

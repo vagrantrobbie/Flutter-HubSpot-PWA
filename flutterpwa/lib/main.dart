@@ -4,11 +4,14 @@ import 'package:flutterpwa/app_module.dart';
 import 'package:flutterpwa/app_root.dart';
 import 'package:flutterpwa/env.dart';
 import 'package:flutterpwa/shared/services/auth_session_service.dart';
+import 'package:flutterpwa/shared/services/hubspot_auth_interceptor.dart';
 import 'package:flutterpwa/shared/services/hubspot_services.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+
+  final AuthSessionService authSessionService = AuthSessionService();
 
   final Dio dio = Dio(
     BaseOptions(
@@ -19,16 +22,19 @@ void main() {
     ),
   );
 
-  final GlobalKey<NavigatorState> navigator = GlobalKey<NavigatorState>();
+  dio.interceptors.add(
+    HubspotAuthInterceptor(
+      authSessionService: authSessionService,
+      dio: dio,
+    ),
+  );
 
+  final GlobalKey<NavigatorState> navigator = GlobalKey<NavigatorState>();
   final HubspotServices hubspotServices = HubspotServices(dio);
-  final AuthSessionService authSessionService = AuthSessionService();
 
   runApp(
     ModularApp(
       navigatorKey: navigator,
-      // initialRoute: Routes.webView,
-      // initialRoute: "${Routes.products}/something",
       module: appModule(
         hubspotServices: hubspotServices,
         authSessionService: authSessionService,

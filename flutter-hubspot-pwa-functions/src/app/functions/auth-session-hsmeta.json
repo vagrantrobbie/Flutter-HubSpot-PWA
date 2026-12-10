@@ -1,0 +1,16 @@
+{
+  "uid": "flutter_hubspot_pwa_functions_auth_session_function",
+  "type": "app-function",
+  "config": {
+    "entrypoint": "/app/functions/AuthSessionFunction.js",
+    "endpoint": {
+      "path": "/api/auth/session",
+      "methods": [
+        "POST"
+      ]
+    },
+    "secretKeys": [
+      "MOBILE_APP_JWT_SECRET"
+    ]
+  }
+}

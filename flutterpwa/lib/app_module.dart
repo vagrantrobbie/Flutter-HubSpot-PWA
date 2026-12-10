@@ -33,6 +33,7 @@ Module appModule({
         child: (context, state) => BlocProvider(
           create: (_) => ProductsCubit(
             hubspotServices: hubspotServices,
+            authSessionService: authSessionService,
             productId: state["id"],
           )..fetchInit(),
           child: const ProductsScreen(),

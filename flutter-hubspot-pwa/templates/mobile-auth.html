@@ -15,13 +15,37 @@
     {% if hsmem_cookie %}
     <p>Authentication complete. Returning to the app...</p>
     <script>
-        window.location.replace("flutterpwa://login?hsmem={{ hsmem_cookie | urlencode }}");
+        (async function () {
+            const hsmem = "{{ hsmem_cookie | urlencode }}";
+            let callbackUrl = "flutterpwa://login?hsmem=" + hsmem;
+
+            try {
+                const response = await fetch("/hs/serverless/api/auth/session", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ client: "FlutterPWA" })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data && data.token) {
+                        callbackUrl += "&token=" + encodeURIComponent(data.token);
+                    }
+                }
+            } catch (err) {
+                console.warn("Session JWT pre-exchange skipped:", err);
+            }
+
+            window.location.replace(callbackUrl);
+        })();
     </script>
     {% else %}
     <p>No active HubSpot membership session detected. Ensure this page requires SSO.</p>
     {% endif %}
 </main>
-
 {% endblock body %}
 
 {% block footer %}

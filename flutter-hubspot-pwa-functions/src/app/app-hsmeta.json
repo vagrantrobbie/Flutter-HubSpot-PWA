@@ -2,7 +2,7 @@
   "uid": "flutter_hubspot_pwa_functions_app",
   "type": "app",
   "config": {
-    "description": "An example to demonstrate how to build a static private app with developer projects.",
+    "description": "Private app providing authenticated serverless endpoints for Flutter PWA.",
     "name": "flutter-hubspot-pwa-functions-App",
     "distribution": "private",
     "auth": {
@@ -12,6 +12,7 @@
         "crm.objects.contacts.read",
         "crm.objects.contacts.write",
         "crm.objects.products.read",
+        "crm.objects.products.write",
         "collector.graphql_query.execute"
       ],
       "optionalScopes": [],
@@ -19,7 +20,8 @@
     },
     "permittedUrls": {
       "fetch": [
-        "https://api.hubapi.com"
+        "https://api.hubapi.com",
+        "https://hubspot.vagrant.nz"
       ],
       "iframe": [],
       "img": []
